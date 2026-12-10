@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Alessia Mangiacapre</title> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f7c9d9;
+      --bg-card: #ffffff;
+      --accent: #9d3658;
+      --accent-soft: #fff1f6;
+      --text-main: #1f1b1d;
+      --text-muted: #5e565a;
+      --border: #efcad8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f9dae6 0%, #f4b8cf 100%);
+      color: var(--text-main);
+      font-family: "DM Sans", Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+      padding: 36px 18px;
+    }
+
+    .cv-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      box-shadow: 0 12px 36px rgba(31, 27, 29, 0.08);
+      border-top: 5px solid var(--accent);
+    }
+
+    header {
+      padding: 38px 44px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 32px;
+      flex: 1;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+
+    .profile-photo {
+      width: 360px;
+      height: 360px;
+      object-fit: cover;
+      object-position: 52% 42%;
+      border: 4px solid var(--accent-soft);
+      border-radius: 50%;
+      box-shadow: 0 6px 18px rgba(157, 54, 88, 0.18);
+      flex-shrink: 0;
+      order: 1;
+    }
+
+    .header-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      text-align: left;
+      order: 2;
+    }
+
+    header h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .subtitle {
+      font-family: "DM Sans", Arial, Helvetica, sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    .contact-bar {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    .contact-bar p {
+      margin-bottom: 4px;
+    }
+
+    .contact-bar a {
+      color: var(--text-main);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-bar a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    aside {
+      background-color: var(--accent-soft);
+      padding: 32px 28px;
+      border-right: 1px solid var(--border);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    main {
+      padding: 32px 40px;
+    }
+
+    section {
+      margin-bottom: 28px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-text {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      text-align: justify;
+    }
+
+    .list-clean {
+      list-style: none;
+    }
+
+    .list-clean li {
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .edu-item, .exp-item {
+      margin-bottom: 18px;
+    }
+
+    .edu-item:last-child, .exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .item-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .item-date {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .item-org {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 2px 0 6px;
+    }
+
+    .item-detail {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .bullets {
+      padding-left: 18px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.87rem;
+      color: var(--text-main);
+    }
+
+    .bullets li {
+      margin-bottom: 4px;
+    }
+
+    footer {
+      padding: 20px 44px;
+      background-color: var(--accent-soft);
+      border-top: 1px solid var(--border);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 780px) {
+      header {
+        align-items: center;
+      }
+      .cv-grid {
+        grid-template-columns: 1fr;
+      }
+      .identity {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+      }
+      .profile-photo {
+        width: 180px;
+        height: 180px;
+      }
+      header h1 {
+        font-size: 1.35rem;
+        white-space: normal;
+      }
+      .subtitle {
+        font-size: 0.72rem;
+      }
+      aside {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      header, main, aside, footer {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+      .contact-bar {
+        text-align: left;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .cv-container {
+        box-shadow: none;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-container">
+    <header>
+      <div class="identity">
+        <img
+          class="profile-photo"
+          src="imagen/WhatsApp Image 2026-12-10 at 7.22.13 PM.jpeg"
+          alt="Foto de Alessia Mangiacapre"
+        >
+        <div class="header-info">
+          <h1>Alessia Mangiacapre</h1>
+          <div class="subtitle">Cursando Máster en Dirección Turística · Guía turística · Hospitalidad y Eventos</div>
+          <div class="contact-bar">
+            <p><strong>Ubicación:</strong> Jerez de la Frontera</p>
+            <p><strong>Fecha de nacimiento:</strong> 08/04/2003</p>
+            <p><strong>Tel:</strong> <a href="tel:+34642648376">+34 642 648 376</a></p>
+            <p><strong>Email:</strong> <a href="mailto:alemang1723@gmail.com">alemang1723@gmail.com</a></p>
+            <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/alessia-mangiacapre-023bb0363" target="_blank" rel="noopener noreferrer">Perfil de LinkedIn</a></p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="cv-grid">
+      <main>
+        <section>
+          <h2>Perfil Profesional</h2>
+          <p class="profile-text">
+            Graduada en Administración de Empresas y actualmente cursando un Máster en Dirección Turística. Soy guía turística con experiencia en los sectores de la hospitalidad, organización de eventos y relaciones públicas. He desarrollado habilidades en la atención al cliente, apoyo administrativo y desarrollo de estrategias de marketing. Orientada al logro de objetivos, con sólidas capacidades organizativas y comunicativas para trabajar con eficacia en entornos dinámicos y multiculturales.
+          </p>
+        </section>
+
+        <section>
+          <h2>Experiencias Profesionales</h2>
+
+          <div class="exp-item">
+            <div class="item-header">
+              <span class="item-title">Recepcionista y ayuda de gestión</span>
+              <span class="item-date">07/2023 – 2026</span>
+            </div>
+            <div class="item-org">Vesuvian Holidays Srl</div>
+            <ul class="bullets">
+              <li>Gestión de actividades de front office, recepción y asistencia a clientes.</li>
+              <li>Elaboración de primera nota contable y emisión de facturación electrónica.</li>
+              <li>Registro y censo de clientes para la Comisaría y el portal turístico regional.</li>
+              <li>Apoyo al desarrollo e implementación de estrategias de marketing online.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="item-header">
+              <span class="item-title">Tour Leader</span>
+              <span class="item-date">01/05/2026 – 29/09/2026</span>
+            </div>
+            <div class="item-org">Project Napoli Service S.R.L.</div>
+            <ul class="bullets">
+              <li>Recepción de huéspedes en autobuses turísticos para itinerarios en Pompeya, Vesubio y Costa de Amalfi.</li>
+              <li>Asistencia continua, contacto y relación directa con los clientes.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="item-header">
+              <span class="item-title">Hostess &amp; Promoter — Tour Italia (Patrocinador principal: Enel)</span>
+              <span class="item-date">09/05/2026 y 14/05/2026</span>
+            </div>
+            <div class="item-org">One Group Srl — Pompeya (NA)</div>
+            <ul class="bullets">
+              <li>Recepción de visitantes y distribución de material promocional y obsequios.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="item-header">
+              <span class="item-title">Consultora de Fragancias D&amp;G</span>
+              <span class="item-date">27–28/04/2026</span>
+            </div>
+            <div class="item-org">Adamis Business Innovation Srl</div>
+            <ul class="bullets">
+              <li>Atención personalizada, asesoramiento y venta de fragancias.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="item-header">
+              <span class="item-title">Hostess</span>
+              <span class="item-date">04/2026</span>
+            </div>
+            <div class="item-org">F.M.F. Srl — CC La Cartiera (NA)</div>
+            <ul class="bullets">
+              <li>Recepción de clientes, registro y entrega de tarjetas regalo.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="item-header">
+              <span class="item-title">Hostess de Congreso</span>
+              <span class="item-date">22/02/2026</span>
+            </div>
+            <div class="item-org">Gasp Eventos — El Tren del Recuerdo (Salerno)</div>
+            <ul class="bullets">
+              <li>Registro y bienvenida de invitados a bordo del tren.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="item-header">
+              <span class="item-title">Tour Leader</span>
+              <span class="item-date">19/01/2026 – 16/02/2026</span>
+            </div>
+            <div class="item-org">Giampilieri Start Srl — HP Travel</div>
+            <ul class="bullets">
+              <li>Acompañamiento, coordinación y asistencia a viajeros.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="item-header">
+              <span class="item-title">Promoter — Campaña "O Viaggiator" (Navidad 2025)</span>
+              <span class="item-date">2025</span>
+            </div>
+            <div class="item-org">EasyJet — Nápoles</div>
+            <ul class="bullets">
+              <li>Distribución de folletos, recepción de público y acreditaciones.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="item-header">
+              <span class="item-title">Commis de Salle</span>
+              <span class="item-date">06/2025 – 09/2025</span>
+            </div>
+            <div class="item-org">Grand Hotel Astoria 4* — Lavarone (TN)</div>
+            <ul class="bullets">
+              <li>Servicio de sala y atención al cliente en entorno hotelero de cuatro estrellas.</li>
+              <li>Gestión de solicitudes de huéspedes manteniendo altos estándares de servicio.</li>
+            </ul>
+          </div>
+
+          <div class="exp-item">
+            <div class="item-header">
+              <span class="item-title">Hostess — Venturo Take Over Napoli</span>
+              <span class="item-date">02–05/05/2025</span>
+            </div>
+            <div class="item-org">All in Event — Nápoles</div>
+            <ul class="bullets">
+              <li>Promoción de eventos y atención de invitados.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Competencias Profesionales</h2>
+          <ul class="bullets">
+            <li>Guía turística y acompañamiento de visitantes</li>
+            <li>Gestión de front office y recepción de clientes</li>
+            <li>Primera nota contable y facturación electrónica</li>
+            <li>Censo de clientes (Comisaría y portal turístico regional)</li>
+            <li>Apoyo a estrategias de marketing online</li>
+            <li>Organización y gestión operativa</li>
+            <li>Resolución de problemas</li>
+            <li>Comunicación y relaciones públicas</li>
+            <li>Trabajo en equipo y coordinación</li>
+            <li>Pensamiento estratégico</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Idiomas</h2>
+          <ul class="bullets">
+            <li><strong>Italiano:</strong> Nativo</li>
+            <li><strong>Español:</strong> Intermedio alto (DELE B2)</li>
+            <li><strong>Francés:</strong> Intermedio alto (DELF B2)</li>
+            <li><strong>Inglés:</strong> Intermedio</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Herramientas y Permisos</h2>
+          <ul class="bullets">
+            <li>Canva, Word, Excel, herramientas de IA</li>
+            <li>Certificación HACCP</li>
+            <li>Licencia B</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Información Adicional</h2>
+          <p class="item-detail">Amplia experiencia como <strong>Scout</strong> y <strong>Jefe Scout</strong>, desarrollando liderazgo, trabajo en equipo y gestión de responsabilidades.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
+               
+        
